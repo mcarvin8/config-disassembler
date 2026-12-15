@@ -2,6 +2,11 @@ name: CI # Continuous Integration
 
 on:
   pull_request:
+  # Pushes to main only run the Ubuntu job, which uploads coverage to Codecov
+  # so main has a baseline; the full OS matrix runs on pull requests.
+  push:
+    branches:
+      - main
 
 jobs:
 
@@ -9,8 +14,14 @@ jobs:
     name: Test Suite (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # Pull requests: x64 and arm64 on Linux and Windows, arm64 on macOS.
+        # GitHub is retiring Intel Mac runners; cd.yml still cross-builds the
+        # x86_64 macOS binary. Pushes to main: only ubuntu-latest (coverage).
+        os: ${{ fromJSON(github.event_name == 'push'
+          && '["ubuntu-latest"]'
+          || '["ubuntu-latest", "windows-latest", "macos-latest"]') }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
