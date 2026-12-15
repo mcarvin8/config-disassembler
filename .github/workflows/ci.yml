@@ -16,9 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Pull requests: x64 and arm64 on Linux and Windows, arm64 on macOS.
-        # GitHub is retiring Intel Mac runners; cd.yml still cross-builds the
-        # x86_64 macOS binary. Pushes to main: only ubuntu-latest (coverage).
+        # Pushes to main: only ubuntu-latest (coverage).
         os: ${{ fromJSON(github.event_name == 'push'
           && '["ubuntu-latest"]'
           || '["ubuntu-latest", "windows-latest", "macos-latest"]') }}
