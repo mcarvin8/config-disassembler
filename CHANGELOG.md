@@ -6,6 +6,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.4](https://github.com/mcarvin8/config-disassembler/compare/v0.12.3...v0.12.4) - 2026-12-16
+
+### 🐛 Bug Fixes
+
+
+- *(deps)* Update all dependencies ([#210](https://github.com/mcarvin8/config-disassembler/pull/210)) - ([3bd4a9e](https://github.com/mcarvin8/config-disassembler/commit/3bd4a9e2a0da6ca873193a1a311e0498734056c9))
+
+### ⚙️ Miscellaneous Tasks
+
+
+- Update test.yml trigger comment - ([4b7db79](https://github.com/mcarvin8/config-disassembler/commit/4b7db7996b51d3b643b881ed563014d5fb14c642))
+- Only run tests on ubuntu when push to main - ([4b87b02](https://github.com/mcarvin8/config-disassembler/commit/4b87b02862c0e97a2c5808b98a3b2359af3e056d))
+
+### Build
+
+
+- *(cargo)* Bump the cargo group with 8 updates ([#205](https://github.com/mcarvin8/config-disassembler/pull/205)) - ([6dc9e24](https://github.com/mcarvin8/config-disassembler/commit/6dc9e241f141390fa27c266d696fe3803c19ed19))
+
+
 ## [0.12.3](https://github.com/mcarvin8/config-disassembler/compare/v0.12.2...v0.12.3) - 2026-11-18
 
 ### 🐛 Bug Fixes
