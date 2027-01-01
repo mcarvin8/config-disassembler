@@ -24,12 +24,12 @@ indexmap = "2"
 json5 = "1"
 tokio = { version = "1.53.3", features = ["macros", "rt-multi-thread", "fs", "io-util", "sync"] }
 sha2 = "0.11"
-quick-xml = { version = "0.42", features = ["serialize"] }
+quick-xml = { version = "0.43", features = ["serialize"] }
 ignore = "0.4"
 log = "0.4"
 regex = "1"
 tempfile = "3"
-serde-saphyr = "2"
+serde-saphyr = "3"
 
 [features]
 # Heap-profile the replay example (examples/replay_workload.rs) with dhat:
@@ -40,7 +40,7 @@ dhat-heap = []
 [dev-dependencies]
 # Test-only logging (tests call env_logger::try_init); the library and CLI use the `log` facade.
 env_logger = "0.11"
-walkdir = "2"
+walkdir = "3"
 # Heap profiler for the replay example's `dhat-heap` feature (see [features]).
 dhat = "0.3"
 # Renamed so bench code imports plain `criterion`. Outside CodSpeed's runner
